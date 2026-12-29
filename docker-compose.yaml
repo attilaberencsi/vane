@@ -1,0 +1,23 @@
+name: vane
+
+services:
+  vane:
+    image: ${VANE_IMAGE:-itzcrazykns1337/vane:latest}
+    container_name: vane
+    ports:
+      # Loopback only: Vane has no login of its own.
+      - "127.0.0.1:${VANE_PORT:-3010}:3000"
+    environment:
+      LM_STUDIO_BASE_URL: ${LM_STUDIO_BASE_URL:-http://host.docker.internal:1234}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - vane-data:/home/vane/data
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    restart: unless-stopped
+
+volumes:
+  # External: "docker compose down -v" cannot delete it.
+  vane-data:
+    name: vane-data
+    external: true
