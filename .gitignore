@@ -1,2 +1,8 @@
+# Your local settings (created from .env.example).
+.env
+
 # Data archives contain chat history and any API keys.
 backups/
+
+# Local drafts, not part of the project.
+blog/

@@ -5,6 +5,12 @@ $EnvFile   = Join-Path $Root '.env'
 $BackupDir = Join-Path $Root 'backups'
 $Volume    = 'vane-data'
 
+# First run after cloning: start from the template.
+if (-not (Test-Path $EnvFile)) {
+    Copy-Item (Join-Path $Root '.env.example') $EnvFile
+    Write-Host "Created .env from .env.example. Edit it to change port or LM Studio address."
+}
+
 function Invoke-Docker {
     & docker @args
     if ($LASTEXITCODE -ne 0) { throw "docker $($args -join ' ') failed (exit $LASTEXITCODE)" }

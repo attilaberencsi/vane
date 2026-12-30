@@ -1,6 +1,39 @@
-# Vane (local Perplexity alternative)
+# Vane with LM Studio
 
-Open: <http://localhost:3010> (this PC only). Model server: LM Studio on port 1234, which must be running.
+[Vane](https://github.com/ItzCrazyKns/Vane) is a local alternative to Perplexity: it searches the web and lets
+your own model write an answer with sources. This repository runs it with Docker Compose against
+[LM Studio](https://lmstudio.ai), with scripts for updates, backups and restores.
+
+Tested on Windows 11 with Docker Desktop. Not tested on macOS or Linux.
+
+## You need
+
+- Docker Desktop, running
+- LM Studio with its local server started and at least one chat model downloaded
+- PowerShell 7
+- Git, and about 15 GB of free disk space for the image
+
+## Quick start
+
+```powershell
+git clone https://github.com/attilaberencsi/vane.git
+cd vane
+Copy-Item .env.example .env   # then edit .env if needed
+.\setup.ps1
+```
+
+Open <http://localhost:3010>, or the port you chose. It listens on this PC only.
+
+## What to adjust
+
+| Setting | File | When |
+|---|---|---|
+| `VANE_PORT` | `.env` | Port 3010 is taken |
+| `LM_STUDIO_BASE_URL` | `.env` | LM Studio uses another port or runs on another machine |
+| `VANE_IMAGE` | `.env` | You want to pin a version |
+| Search engines | `searxng/settings.yml` | You want other engines |
+
+If you change the LM Studio address after the first start, also check the connection under Settings in Vane.
 
 ## Everyday commands
 
@@ -22,7 +55,8 @@ Run from this folder in PowerShell 7.
 
 | Path | Content |
 |---|---|
-| `docker-compose.yaml`, `.env` | Container, port, image tag, LM Studio address |
+| `docker-compose.yaml` | Container definition |
+| `.env` | Your port, image tag, LM Studio address |
 | `searxng\settings.yml` | Search engine settings (extra engines enabled) |
 | `*.ps1` | Setup, update, backup, restore |
 | `backups\` | Data archives. They include `config.json` with any API keys |
