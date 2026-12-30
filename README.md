@@ -85,3 +85,7 @@ For better answers, choose **Balanced** or **Quality** in the chat box instead o
   information, or say "search the web".
 - **No sources at all:** public search engines block automated queries from time to time. Check
   `docker logs vane` and adjust `searxng\settings.yml`, then `docker compose restart`.
+
+## Licence
+
+[MIT](LICENSE) for the files in this repository. Vane, SearXNG and LM Studio have their own licences.
