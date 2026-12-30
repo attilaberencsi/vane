@@ -6,6 +6,8 @@ your own model write an answer with sources. This repository runs it with Docker
 
 Tested on Windows 11 with Docker Desktop. Not tested on macOS or Linux.
 
+![Vane software architecture with LM Studio. Yellow boxes mark the settings you can change.](docs/architecture.png)
+
 ## You need
 
 - Docker Desktop, running
